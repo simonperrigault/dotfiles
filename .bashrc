@@ -31,6 +31,11 @@ alias sshp='ssh perrigault'
 alias lg='lazygit'
 alias gst='git status'
 
+take() {
+  mkdir -p -- "$1" &&
+    cd -P -- "$1"
+}
+
 PS1='[\u@\h \W]\$ '
 
 bind "set completion-ignore-case on"
@@ -53,6 +58,8 @@ eval "$(starship init bash)"
 
 if [[ ${BLE_VERSION-} ]]; then
   ble-bind -f 'M-j' accept-line
+  ble-bind -f 'up'   'history-beginning-search-backward'
+  ble-bind -f 'down' 'history-beginning-search-forward'
   ble-import -d integration/fzf-completion
   ble-import -d integration/fzf-key-bindings
   ble-attach
