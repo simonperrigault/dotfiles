@@ -12,11 +12,7 @@ $git_branch\
 $git_commit\
 $git_state\
 $git_status\
-$line_break\
-$character"""
-
-# Right-side layout (matches p10k right prompt elements)
-right_format = """
+$fill\
 $status\
 $cmd_duration\
 $jobs\
@@ -30,7 +26,14 @@ $lua\
 $php\
 $ruby\
 $terraform\
-$time"""
+$time\
+$line_break\
+$character"""
+
+right_format = ""
+
+[fill]
+symbol = " "
 
 # -----------------------------------------------------------------------------
 # LINE 2: Prompt Character (prompt_char)
